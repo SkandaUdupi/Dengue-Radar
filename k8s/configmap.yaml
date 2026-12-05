@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dengueradar-config
+  namespace: dengueradar
+data:
+  DENGUERADAR_ACTIVE_MODEL: "random_forest"
+  CORS_ORIGINS: "*"
+  DENGUERADAR_PANEL_PATH: "/app/Data/processed/panel.parquet"
+  DENGUERADAR_MODELS_DIR: "/app/models"

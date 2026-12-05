@@ -1,0 +1,24 @@
+# Python environments & caches
+.venv/
+.venv_mac/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Node & Frontend builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+server/node_modules/
+
+# OS & logs
+.DS_Store
+*.log
+
+# Large raw/external archives (keep processed data & small models)
+Data/HistoricalRainfall*
+Data/external/sgcharts.zip
+Data/external/live/
+*.tmp

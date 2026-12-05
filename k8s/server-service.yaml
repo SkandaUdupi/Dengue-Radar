@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dengueradar-server
+  namespace: dengueradar
+spec:
+  type: ClusterIP
+  selector:
+    app: dengueradar-server
+  ports:
+    - name: http
+      port: 5000
+      targetPort: 5000

@@ -1,0 +1,90 @@
+# DengueRadar — End-to-End Singapore Dengue Risk Forecast & MLOps Platform
+
+Predicts **2-week ahead dengue risk (Low / Medium / High)** across all **55 Singapore URA planning areas**, built with an **ERN (Express + React + Node.js)** web stack (no MongoDB required — uses Parquet & JSON model registry) connected to a **FastAPI ML Model Microservice**, packaged with **Docker**, deployable on **Kubernetes**, and automated with **GitHub Actions CI/CD**.
+
+> **Disclaimer:** DengueRadar risk levels are ML model estimates, not official NEA warnings.
+
+---
+
+## Architecture (ERN + FastAPI ML Service)
+
+```
+React + Vite Frontend (Nginx / :80)
+          │  /api/*
+          ▼
+Node.js + Express Backend Gateway (:5000)
+          │  REST + Multipart Dataset Upload
+          ▼
+Python FastAPI ML Model Wrapper (:8000)
+          ├── Pluggable Model Registry (models/registry.json + models/*.joblib)
+          └── Processed Feature Store (Data/processed/panel.parquet + areas.geojson)
+```
+
+---
+
+## End-to-End MLOps Steps Covered
+
+| Step | Implementation |
+|---|---|
+| **(a) Problem Definition & Use Case** | Forecast 2-week ahead dengue risk (Low = 0, Medium = 1–9, High ≥ 10 cases) for 55 Singapore planning areas to support proactive vector-control planning. |
+| **(b) Feature Engineering & Data Cleaning** | Leak-free weekly case lags (`cases_lag1/2/4`, `cases_trend_2w`), spatial neighbour/island totals, and lagged rainfall/temperature windows in `src/dengueradar/features.py` (verified by `tests/test_features.py`). Hot-reload dataset ingestion in `src/dengueradar/data_manager.py`. |
+| **(c) Reproducible Model Development & Evaluation** | Pluggable model catalog & registry in `src/dengueradar/registry.py` (`RandomForest`, `HistGradientBoosting`, `ExtraTrees`, `PersistenceBaseline`) with 4-fold `TimeSeriesSplit(gap=2)` CV and 2020 test evaluation via `scripts/train_and_evaluate.py`. |
+| **(d) Model Packaging** | FastAPI ML API wrapper (`backend/app/main.py`) + Express gateway (`server/src/index.js`) + React frontend (`frontend/`), containerized via `Dockerfile.ml`, `Dockerfile.server`, `Dockerfile.frontend`, and `docker-compose.yml`. |
+| **(e) Model Deployment** | Kubernetes manifests in `k8s/` (`Namespace`, `ConfigMap`, `PersistentVolumeClaim` for live dataset/model updates, `Deployments`, `Services`, `Ingress`, and `kustomization.yaml`). |
+| **(f) CI/CD Pipeline for ML** | GitHub Actions workflows in `.github/workflows/ci-ml.yml` (pytest, ML quality gates, Express/React builds, GHCR image publishing) and `.github/workflows/retrain-pipeline.yml` (automated retraining on dataset/model updates). |
+
+---
+
+## Running Locally (Development)
+
+### 1. Train & Evaluate All Models
+```bash
+python3 -m venv .venv_mac
+source .venv_mac/bin/activate
+pip install -r requirements.txt
+python scripts/train_and_evaluate.py --check-gates
+```
+
+### 2. Start the 3 Services
+```bash
+# Terminal 1 — FastAPI ML Model Service (port 8000)
+PYTHONPATH=src uvicorn backend.app.main:app --reload --port 8000
+
+# Terminal 2 — Express + Node.js API Gateway (port 5000)
+cd server && npm install && npm run dev
+
+# Terminal 3 — React + Vite Frontend (port 5173)
+cd frontend && npm install && npm run dev
+```
+Open **http://localhost:5173**.
+
+---
+
+## Running with Docker Compose
+```bash
+docker compose up --build
+```
+- Frontend: `http://localhost:8080`
+- Express API Gateway: `http://localhost:5000/api/health`
+- FastAPI ML Docs: `http://localhost:8000/docs`
+
+---
+
+## Deploying to Kubernetes
+```bash
+# Build & push images (or let GitHub Actions push to GHCR on push to main)
+kubectl apply -k k8s/
+
+# Check rollout status
+kubectl -n dengueradar get pods,svc,ingress
+
+# Port-forward locally if testing on Minikube / Kind / Docker Desktop K8s
+kubectl -n dengueradar port-forward svc/dengueradar-frontend 8080:80
+```
+
+---
+
+## Updating Datasets & Adding New Models
+
+- **Update Dataset (UI or API):** Go to the **MLOps & Data Updates** tab in the web app and upload an updated `panel.parquet`, `area_week.parquet`, or `.csv` file (with optional one-click retraining). In Kubernetes, updated datasets and retrained models persist on `dengueradar-artifacts-pvc`.
+- **Add a New Model to Test:** Add a new `ModelSpec` entry to `MODEL_CATALOG` in `src/dengueradar/registry.py`, then run `python scripts/train_and_evaluate.py` (or click **Retrain All Models** in the UI). The new model immediately appears in the map selector, What-If predictor, and Model Comparison dashboard.

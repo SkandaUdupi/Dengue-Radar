@@ -1,0 +1,369 @@
+{
+ "AM": [
+  "BS",
+  "CC",
+  "SE",
+  "SG",
+  "YS"
+ ],
+ "BD": [
+  "GL",
+  "HG",
+  "MP",
+  "PL",
+  "TM"
+ ],
+ "BK": [
+  "BP",
+  "BT",
+  "CK",
+  "CL",
+  "JE",
+  "TH"
+ ],
+ "BL": [
+  "JE",
+  "JW",
+  "PN"
+ ],
+ "BM": [
+  "DT",
+  "OT",
+  "QT",
+  "SI",
+  "SR",
+  "SV",
+  "TN"
+ ],
+ "BP": [
+  "BK",
+  "BT",
+  "CC",
+  "CK",
+  "SK"
+ ],
+ "BS": [
+  "AM",
+  "CC",
+  "SG",
+  "TP"
+ ],
+ "BT": [
+  "BK",
+  "BP",
+  "CC",
+  "CL",
+  "NV",
+  "QT",
+  "TN"
+ ],
+ "CB": [
+  "CH"
+ ],
+ "CC": [
+  "AM",
+  "BP",
+  "BS",
+  "BT",
+  "MD",
+  "NV",
+  "SK",
+  "TP",
+  "YS"
+ ],
+ "CH": [
+  "CB",
+  "PR",
+  "TM"
+ ],
+ "CK": [
+  "BK",
+  "BP",
+  "SK",
+  "TH",
+  "WC"
+ ],
+ "CL": [
+  "BK",
+  "BT",
+  "JE",
+  "QT"
+ ],
+ "DT": [
+  "BM",
+  "KL",
+  "ME",
+  "MS",
+  "MU",
+  "OT",
+  "RC",
+  "SR",
+  "SV"
+ ],
+ "GL": [
+  "BD",
+  "HG",
+  "KL",
+  "MP",
+  "TP"
+ ],
+ "HG": [
+  "BD",
+  "GL",
+  "PL",
+  "SE",
+  "SG",
+  "TP"
+ ],
+ "JE": [
+  "BK",
+  "BL",
+  "CL",
+  "JW",
+  "TH",
+  "WI"
+ ],
+ "JW": [
+  "BL",
+  "JE",
+  "PN",
+  "TH",
+  "WC"
+ ],
+ "KL": [
+  "DT",
+  "GL",
+  "ME",
+  "MP",
+  "NT",
+  "NV",
+  "RC",
+  "TP"
+ ],
+ "LK": [
+  "SK",
+  "WC"
+ ],
+ "MD": [
+  "CC",
+  "SB",
+  "SK",
+  "WD",
+  "YS"
+ ],
+ "ME": [
+  "DT",
+  "KL",
+  "MP",
+  "MS"
+ ],
+ "MP": [
+  "BD",
+  "GL",
+  "KL",
+  "ME"
+ ],
+ "MS": [
+  "DT",
+  "ME",
+  "SV"
+ ],
+ "MU": [
+  "DT",
+  "NT",
+  "OR",
+  "RC",
+  "RV",
+  "SR"
+ ],
+ "NE": [],
+ "NT": [
+  "KL",
+  "MU",
+  "NV",
+  "OR",
+  "RC",
+  "TN"
+ ],
+ "NV": [
+  "BT",
+  "CC",
+  "KL",
+  "NT",
+  "TN",
+  "TP"
+ ],
+ "OR": [
+  "MU",
+  "NT",
+  "RV",
+  "TN"
+ ],
+ "OT": [
+  "BM",
+  "DT",
+  "SR"
+ ],
+ "PG": [
+  "PR",
+  "SE",
+  "SL"
+ ],
+ "PL": [
+  "BD",
+  "HG",
+  "PR",
+  "SE",
+  "TM"
+ ],
+ "PN": [
+  "BL",
+  "JW",
+  "TS",
+  "WC"
+ ],
+ "PR": [
+  "CH",
+  "PG",
+  "PL",
+  "SE",
+  "TM"
+ ],
+ "QT": [
+  "BM",
+  "BT",
+  "CL",
+  "TN"
+ ],
+ "RC": [
+  "DT",
+  "KL",
+  "MU",
+  "NT"
+ ],
+ "RV": [
+  "MU",
+  "OR",
+  "SR",
+  "TN"
+ ],
+ "SB": [
+  "MD",
+  "SM",
+  "WD",
+  "YS"
+ ],
+ "SE": [
+  "AM",
+  "HG",
+  "PG",
+  "PL",
+  "PR",
+  "SG",
+  "SL",
+  "YS"
+ ],
+ "SG": [
+  "AM",
+  "BS",
+  "HG",
+  "SE",
+  "TP"
+ ],
+ "SI": [
+  "BM"
+ ],
+ "SK": [
+  "BP",
+  "CC",
+  "CK",
+  "LK",
+  "MD",
+  "WC",
+  "WD"
+ ],
+ "SL": [
+  "PG",
+  "SE",
+  "YS"
+ ],
+ "SM": [
+  "SB",
+  "YS"
+ ],
+ "SR": [
+  "BM",
+  "DT",
+  "MU",
+  "OT",
+  "RV",
+  "TN"
+ ],
+ "SV": [
+  "BM",
+  "DT",
+  "MS"
+ ],
+ "TH": [
+  "BK",
+  "CK",
+  "JE",
+  "JW",
+  "WC"
+ ],
+ "TM": [
+  "BD",
+  "CH",
+  "PL",
+  "PR"
+ ],
+ "TN": [
+  "BM",
+  "BT",
+  "NT",
+  "NV",
+  "OR",
+  "QT",
+  "RV",
+  "SR"
+ ],
+ "TP": [
+  "BS",
+  "CC",
+  "GL",
+  "HG",
+  "KL",
+  "NV",
+  "SG"
+ ],
+ "TS": [
+  "PN",
+  "WC"
+ ],
+ "WC": [
+  "CK",
+  "JW",
+  "LK",
+  "PN",
+  "SK",
+  "TH",
+  "TS"
+ ],
+ "WD": [
+  "MD",
+  "SB",
+  "SK"
+ ],
+ "WI": [
+  "JE"
+ ],
+ "YS": [
+  "AM",
+  "CC",
+  "MD",
+  "SB",
+  "SE",
+  "SL",
+  "SM"
+ ]
+}
