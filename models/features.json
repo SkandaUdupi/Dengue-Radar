@@ -1,0 +1,23 @@
+[
+  "cases",
+  "cases_lag1",
+  "cases_lag2",
+  "cases_lag4",
+  "cases_trend_2w",
+  "active_clusters",
+  "largest_cluster_cases",
+  "neighbour_cases",
+  "island_cases",
+  "rain_mm_lag1_2",
+  "rain_mm_lag3_4",
+  "rain_mm_lag5_8",
+  "rain_days_lag1_2",
+  "rain_days_lag3_4",
+  "rain_days_lag5_8",
+  "temp_mean_lag1_2",
+  "temp_mean_lag3_4",
+  "temp_mean_lag5_8",
+  "week_sin",
+  "week_cos",
+  "area_km2"
+]

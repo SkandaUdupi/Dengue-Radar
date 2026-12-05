@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+
+# macOS
+.DS_Store
+
+# Secrets
+.env
+
+# Large raw downloads from scripts/download_history.py (several GB; only needed to rebuild the data)
+Data/external/rainfall_*.csv
+Data/external/temperature_*.csv
+Data/external/sgcharts/
+Data/HistoricalRainfallacrossSingapore*.csv
+# Unfinished downloads (an interrupted download_history.py run can leave a 1 GB+ .part file)
+*.part

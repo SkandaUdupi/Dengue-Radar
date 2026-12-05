@@ -1,0 +1,207 @@
+{
+ "split": "validate",
+ "target": "risk_max_next2w",
+ "weeks": [
+  "2019-01-07",
+  "2019-12-16"
+ ],
+ "models": {
+  "baseline": {
+   "rows": 2090,
+   "accuracy": 0.8425837320574162,
+   "macro_f1": 0.7963419660059324,
+   "classes": {
+    "Low": {
+     "precision": 0.8927364864864865,
+     "recall": 0.9175347222222222,
+     "f1": 0.9049657534246576,
+     "rows": 1152
+    },
+    "Medium": {
+     "precision": 0.6046511627906976,
+     "recall": 0.5835411471321695,
+     "f1": 0.5939086294416244,
+     "rows": 401
+    },
+    "High": {
+     "precision": 0.905587668593449,
+     "recall": 0.8752327746741154,
+     "f1": 0.8901515151515151,
+     "rows": 537
+    }
+   },
+   "missed_high": 67,
+   "false_high": 49,
+   "confusion_matrix": [
+    [
+     1057,
+     89,
+     6
+    ],
+    [
+     124,
+     234,
+     43
+    ],
+    [
+     3,
+     64,
+     470
+    ]
+   ],
+   "correct_when_risk_changed": 0.0,
+   "macro_f1_by_region": {
+    "CENTRAL REGION": 0.7547832399052522,
+    "EAST REGION": 0.7406305309690128,
+    "NORTH REGION": 0.830184008376972,
+    "NORTH-EAST REGION": 0.8054289059443699,
+    "WEST REGION": 0.8097453973614964
+   }
+  },
+  "random_forest": {
+   "rows": 2090,
+   "accuracy": 0.8444976076555024,
+   "macro_f1": 0.8042067465737288,
+   "classes": {
+    "Low": {
+     "precision": 0.9051348999129678,
+     "recall": 0.9027777777777778,
+     "f1": 0.903954802259887,
+     "rows": 1152
+    },
+    "Medium": {
+     "precision": 0.6009501187648456,
+     "recall": 0.6309226932668329,
+     "f1": 0.6155717761557178,
+     "rows": 401
+    },
+    "High": {
+     "precision": 0.9076923076923077,
+     "recall": 0.8789571694599627,
+     "f1": 0.8930936613055819,
+     "rows": 537
+    }
+   },
+   "missed_high": 65,
+   "false_high": 48,
+   "confusion_matrix": [
+    [
+     1040,
+     105,
+     7
+    ],
+    [
+     107,
+     253,
+     41
+    ],
+    [
+     2,
+     63,
+     472
+    ]
+   ],
+   "correct_when_risk_changed": 0.2188449848024316,
+   "macro_f1_by_region": {
+    "CENTRAL REGION": 0.769716504832649,
+    "EAST REGION": 0.7628157914933337,
+    "NORTH REGION": 0.8374859924035372,
+    "NORTH-EAST REGION": 0.8149675162418791,
+    "WEST REGION": 0.7990474809584963
+   }
+  },
+  "gradient_boosting": {
+   "rows": 2090,
+   "accuracy": 0.845933014354067,
+   "macro_f1": 0.8093989628563905,
+   "classes": {
+    "Low": {
+     "precision": 0.9194991055456172,
+     "recall": 0.8923611111111112,
+     "f1": 0.905726872246696,
+     "rows": 1152
+    },
+    "Medium": {
+     "precision": 0.5960264900662252,
+     "recall": 0.6733167082294265,
+     "f1": 0.6323185011709602,
+     "rows": 401
+    },
+    "High": {
+     "precision": 0.905587668593449,
+     "recall": 0.8752327746741154,
+     "f1": 0.8901515151515151,
+     "rows": 537
+    }
+   },
+   "missed_high": 67,
+   "false_high": 49,
+   "confusion_matrix": [
+    [
+     1028,
+     116,
+     8
+    ],
+    [
+     90,
+     270,
+     41
+    ],
+    [
+     0,
+     67,
+     470
+    ]
+   ],
+   "correct_when_risk_changed": 0.2553191489361702,
+   "macro_f1_by_region": {
+    "CENTRAL REGION": 0.7849203416353033,
+    "EAST REGION": 0.7807937999321729,
+    "NORTH REGION": 0.8282162376965804,
+    "NORTH-EAST REGION": 0.8136818136818137,
+    "WEST REGION": 0.801093023255814
+   }
+  }
+ },
+ "rows_where_risk_changed": 329,
+ "feature_importance": {
+  "cases": 0.1649,
+  "largest_cluster_cases": 0.1535,
+  "active_clusters": 0.0951,
+  "cases_lag1": 0.0878,
+  "cases_lag2": 0.0733,
+  "area_km2": 0.0715,
+  "cases_lag4": 0.0609,
+  "cases_trend_2w": 0.0609,
+  "neighbour_cases": 0.0371,
+  "island_cases": 0.0276,
+  "week_cos": 0.022,
+  "week_sin": 0.0217,
+  "temp_mean_lag1_2": 0.0175,
+  "temp_mean_lag3_4": 0.0162,
+  "rain_mm_lag5_8": 0.0157,
+  "rain_mm_lag1_2": 0.0155,
+  "temp_mean_lag5_8": 0.0155,
+  "rain_mm_lag3_4": 0.0131,
+  "rain_days_lag5_8": 0.0117,
+  "rain_days_lag1_2": 0.0099,
+  "rain_days_lag3_4": 0.0085
+ },
+ "feature_sets_trained_from_2017": {
+  "all features": {
+   "macro_f1": 0.8089357688244061,
+   "high_recall": 0.9165735567970204,
+   "false_high": 69.6
+  },
+  "without weather": {
+   "macro_f1": 0.8018188447008401,
+   "high_recall": 0.9240223463687152,
+   "false_high": 72.4
+  },
+  "weather and season only": {
+   "macro_f1": 0.2856575561790243,
+   "high_recall": 0.01899441340782123,
+   "false_high": 62.2
+  }
+ }
+}
