@@ -4,7 +4,7 @@ import morgan from "morgan";
 import multer from "multer";
 
 const ML_SERVICE_URL = (process.env.ML_SERVICE_URL || "http://localhost:8000").replace(/\/$/, "");
-const PORT = Number(process.env.PORT || 5000);
+const PORT = Number(process.env.PORT || 5050);
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 50 * 1024 * 1024 },
