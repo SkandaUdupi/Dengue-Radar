@@ -145,10 +145,11 @@ def clean_station_days(raw: pd.DataFrame) -> pd.DataFrame:
     df = raw.copy()
     rain_ok = df["rain_readings"].fillna(0) >= RAIN_READINGS_PER_DAY / 2
     temp_ok = df["temp_readings"].fillna(0) >= 720
+    # Files saved before the hours columns existed have no hours: apply the rule only where known.
     if "rain_hours" in df:
-        rain_ok &= df["rain_hours"].fillna(0) >= 20
+        rain_ok &= df["rain_hours"].isna() | (df["rain_hours"] >= 20)
     if "temp_hours" in df:
-        temp_ok &= df["temp_hours"].fillna(0) >= 20
+        temp_ok &= df["temp_hours"].isna() | (df["temp_hours"] >= 20)
     # Scale rain to a full day of readings, as notebook 03 does.
     df["rain_mm"] = (df["rain_mm"] * RAIN_READINGS_PER_DAY / df["rain_readings"]).where(rain_ok)
     for c in ["temp_mean", "temp_max", "temp_min"]:

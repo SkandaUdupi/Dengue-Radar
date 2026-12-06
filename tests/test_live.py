@@ -96,6 +96,16 @@ def test_station_day_rules():
     assert out.loc["S5", "rain_mm"] == 16.0
 
 
+def test_files_without_hours_columns_are_kept():
+    old = _station("S1", 1.30, 10.0)
+    old["rain_hours"] = old["temp_hours"] = np.nan   # saved before the hours columns existed
+    new = _station("S2", 1.31, 6.0)
+    new["rain_hours"] = 10                            # known and too few: rejected
+    out = live.clean_station_days(pd.DataFrame([old, new])).set_index("station_id")
+    assert out.loc["S1", "rain_mm"] == 10.0 and out.loc["S1", "temp_mean"] == 28.0
+    assert np.isnan(out.loc["S2", "rain_mm"])
+
+
 def test_short_gaps_filled_long_gaps_kept():
     dates = pd.date_range("2026-11-01", periods=12, freq="D")
     rain = [1.0, np.nan, np.nan, 4.0, 5.0, np.nan, np.nan, np.nan, np.nan, np.nan, 11.0, 12.0]
