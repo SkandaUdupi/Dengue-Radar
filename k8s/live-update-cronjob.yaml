@@ -1,0 +1,79 @@
+# Daily live pipeline inside the cluster: save NEA clusters and weather, predict the latest
+# week, and verify predictions made 2 weeks earlier. Same scripts as
+# .github/workflows/live-update.yml, but results stay on the shared volume next to the app:
+#   /mnt/artifacts/live/raw   saved NEA snapshots and daily weather (history builds up here)
+#   /mnt/artifacts/live/out   area_week_live.csv, predictions.csv, live_metrics.json
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: dengueradar-live-update
+  namespace: dengueradar
+  labels:
+    app: dengueradar-live-update
+spec:
+  schedule: "0 4 * * *"
+  timeZone: "Asia/Singapore"     # needs Kubernetes 1.27+ (all current EKS versions)
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 10800
+      template:
+        metadata:
+          labels:
+            app: dengueradar-live-update
+        spec:
+          restartPolicy: Never
+          # The artifacts volume is ReadWriteOnce (an EBS disk on EKS): it can only be attached
+          # to one node, so run next to the ML service pod that already has it mounted.
+          affinity:
+            podAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                - labelSelector:
+                    matchLabels:
+                      app: dengueradar-ml
+                  topologyKey: kubernetes.io/hostname
+          containers:
+            - name: live-update
+              image: ghcr.io/skandaudupi/dengue-radar-ml:latest
+              imagePullPolicy: Always
+              command:
+                - sh
+                - -c
+                - |
+                  set -e
+                  RAW=/mnt/artifacts/live/raw
+                  OUT=/mnt/artifacts/live/out
+                  mkdir -p "$RAW" "$OUT"
+                  # First run: copy the history shipped in the image; never overwrite saved files.
+                  for f in /app/Data/external/live/*; do
+                    [ -e "$RAW/$(basename "$f")" ] || cp "$f" "$RAW/"
+                  done
+                  # A failed download must not stop prediction and verification on saved data.
+                  python scripts/fetch_dengue_live.py --out "$RAW" || echo "WARNING: NEA cluster fetch failed"
+                  python scripts/fetch_weather_api.py --out "$RAW" || echo "WARNING: weather fetch failed"
+                  python scripts/update_live.py --live-dir "$RAW" --out "$OUT" --models-dir /mnt/artifacts/models
+              env:
+                - name: DATAGOV_API_KEY   # optional: higher data.gov.sg rate limit
+                  valueFrom:
+                    secretKeyRef:
+                      name: dengueradar-secrets
+                      key: DATAGOV_API_KEY
+                      optional: true
+              volumeMounts:
+                - name: artifacts
+                  mountPath: /mnt/artifacts
+              resources:
+                requests:
+                  cpu: "100m"
+                  memory: "512Mi"
+                limits:
+                  cpu: "1000m"
+                  memory: "1536Mi"
+          volumes:
+            - name: artifacts
+              persistentVolumeClaim:
+                claimName: dengueradar-artifacts-pvc

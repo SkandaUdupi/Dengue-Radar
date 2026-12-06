@@ -109,6 +109,19 @@ python scripts/update_live.py
 ```
 Optional: add a `DATAGOV_API_KEY` repository secret for a higher data.gov.sg rate limit.
 
+### In Kubernetes (EKS)
+[`k8s/live-update-cronjob.yaml`](k8s/live-update-cronjob.yaml) runs the same pipeline daily at 04:00 SGT inside the cluster. It is included in `kubectl apply -k k8s/`. Results stay on the shared volume next to the app:
+
+| Path on `dengueradar-artifacts-pvc` | Contents |
+|---|---|
+| `/mnt/artifacts/live/raw/` | Saved NEA snapshots and daily weather. On the first run, this is seeded from the history in the ML image. |
+| `/mnt/artifacts/live/out/` | `area_week_live.csv`, `predictions.csv`, `live_metrics.json` |
+
+- The volume is `ReadWriteOnce` (an EBS disk on EKS), so the job is scheduled on the same node as the `dengueradar-ml` pod.
+- It needs an ML image built from this version (with `shapely` and `Data/external/live/`).
+- Optional: `kubectl -n dengueradar create secret generic dengueradar-secrets --from-literal=DATAGOV_API_KEY=...`
+- Run it once by hand: `kubectl -n dengueradar create job --from=cronjob/dengueradar-live-update live-update-manual`
+
 ---
 
 ## Updating Datasets & Adding New Models
