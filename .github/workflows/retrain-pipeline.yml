@@ -1,0 +1,47 @@
+name: Retrain Models on Dataset Update
+
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Space-separated model IDs to retrain (leave empty for all)"
+        required: false
+        default: ""
+  push:
+    paths:
+      - "Data/processed/panel.parquet"
+      - "src/dengueradar/registry.py"
+      - "src/dengueradar/features.py"
+
+jobs:
+  retrain-and-evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Train models & enforce quality gates
+        run: |
+          if [ -n "${{ github.event.inputs.models }}" ]; then
+            python scripts/train_and_evaluate.py --models ${{ github.event.inputs.models }} --check-gates
+          else
+            python scripts/train_and_evaluate.py --check-gates
+          fi
+
+      - name: Run verification tests
+        run: pytest -v
+
+      - name: Archive evaluation registry
+        uses: actions/upload-artifact@v4
+        with:
+          name: retrained-registry-${{ github.run_number }}
+          path: models/registry.json

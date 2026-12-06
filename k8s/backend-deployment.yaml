@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dengueradar-ml
+  namespace: dengueradar
+  labels:
+    app: dengueradar-ml
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dengueradar-ml
+  template:
+    metadata:
+      labels:
+        app: dengueradar-ml
+    spec:
+      initContainers:
+        - name: seed-artifacts
+          image: ghcr.io/skandaudupi/dengue-radar-ml:latest
+          command:
+            - sh
+            - -c
+            - |
+              mkdir -p /mnt/artifacts/models /mnt/artifacts/processed
+              if [ ! -f /mnt/artifacts/processed/panel.parquet ]; then
+                cp -r /app/Data/processed/* /mnt/artifacts/processed/
+              fi
+              if [ ! -f /mnt/artifacts/models/registry.json ]; then
+                cp -r /app/models/* /mnt/artifacts/models/
+              fi
+          volumeMounts:
+            - name: artifacts
+              mountPath: /mnt/artifacts
+      containers:
+        - name: ml-service
+          image: ghcr.io/skandaudupi/dengue-radar-ml:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: dengueradar-config
+          env:
+            - name: DENGUERADAR_PANEL_PATH
+              value: /mnt/artifacts/processed/panel.parquet
+            - name: DENGUERADAR_AREAS_GEOJSON
+              value: /mnt/artifacts/processed/areas.geojson
+            - name: DENGUERADAR_MODELS_DIR
+              value: /mnt/artifacts/models
+          volumeMounts:
+            - name: artifacts
+              mountPath: /mnt/artifacts
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 8000
+            initialDelaySeconds: 20
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1536Mi"
+      volumes:
+        - name: artifacts
+          persistentVolumeClaim:
+            claimName: dengueradar-artifacts-pvc

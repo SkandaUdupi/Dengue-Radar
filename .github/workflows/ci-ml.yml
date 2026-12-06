@@ -1,0 +1,104 @@
+name: CI/CD — ML Quality Gates, Tests & Docker Publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  ml-and-backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run reproducible training & quality gates
+        run: python scripts/train_and_evaluate.py --check-gates
+
+      - name: Run pytest suite (feature leakage + registry + FastAPI)
+        run: pytest -v
+
+      - name: Upload model registry evaluation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: model-registry-metrics
+          path: models/registry.json
+
+  node-and-react-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install & test Express server
+        working-directory: server
+        run: |
+          npm install
+          npm test
+
+      - name: Install & build React frontend
+        working-directory: frontend
+        run: |
+          npm install
+          npm run build
+
+  build-and-push-images:
+    needs: [ml-and-backend-tests, node-and-react-build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ml
+            dockerfile: Dockerfile.ml
+          - name: server
+            dockerfile: Dockerfile.server
+          - name: frontend
+            dockerfile: Dockerfile.frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compute lowercase GHCR owner
+        run: echo "OWNER_LOWER=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push ${{ matrix.name }} image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: |
+            ghcr.io/${{ env.OWNER_LOWER }}/dengue-radar-${{ matrix.name }}:latest
+            ghcr.io/${{ env.OWNER_LOWER }}/dengue-radar-${{ matrix.name }}:${{ github.sha }}

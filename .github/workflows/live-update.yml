@@ -1,0 +1,58 @@
+name: Live data, predictions & verification
+
+# Every day: save NEA's dengue clusters and yesterday's weather, predict the latest week,
+# and check predictions made 2 weeks ago against what really happened. Results are
+# committed back to the repository, so the history builds up week by week.
+on:
+  schedule:
+    - cron: "0 20 * * *"   # 04:00 Singapore time (NEA updates clusters in the afternoon)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-update
+  cancel-in-progress: false
+
+jobs:
+  live-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Save today's NEA dengue clusters
+        continue-on-error: true   # a failed fetch should not lose what the other steps saved
+        run: python scripts/fetch_dengue_live.py
+
+      - name: Save recent daily weather (already saved days are skipped)
+        continue-on-error: true
+        env:
+          DATAGOV_API_KEY: ${{ secrets.DATAGOV_API_KEY }}
+        run: python scripts/fetch_weather_api.py
+
+      - name: Predict, verify and score
+        run: python scripts/update_live.py
+
+      - name: Commit new data and results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Data/external/live Data/live
+          if git diff --cached --quiet; then
+            echo "Nothing new today."
+          else
+            git commit -m "Live update $(date -u +%Y-%m-%d)"
+            git push
+          fi

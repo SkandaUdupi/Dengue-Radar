@@ -1,0 +1,11 @@
+.venv/
+.venv_mac/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+.DS_Store
+*.log
+Data/external/sgcharts.zip
+Data/HistoricalRainfall*
