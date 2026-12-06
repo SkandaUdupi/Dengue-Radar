@@ -84,6 +84,33 @@ kubectl -n dengueradar port-forward svc/dengueradar-frontend 8080:80
 
 ---
 
+## Live Data, Predictions & Verification
+
+Every day, [`.github/workflows/live-update.yml`](.github/workflows/live-update.yml) does the following:
+
+1. It saves NEA's current dengue clusters and recent daily weather into `Data/external/live/`. Days already saved are skipped.
+2. It builds the live area × week table with the same rules as notebooks 02–04, in pandas (`src/dengueradar/live.py`), and predicts the latest week with the active model.
+3. Two weeks later, it checks each prediction against the real snapshot and scores the model against the persistence baseline on the same rows.
+4. It commits the results to `Data/live/`:
+
+| File | Contents |
+|---|---|
+| `area_week_live.csv` | Live area × week table (same columns as `area_week.parquet`) |
+| `predictions.csv` | One row per area per week: prediction, probabilities, and, once known, `actual_cases` / `actual_risk` |
+| `live_metrics.json` | Macro-F1, accuracy and High recall on verified rows, model vs baseline, and per week |
+
+Predictions for weeks that have passed are never changed. `history_complete=False` marks rows predicted before 4 weeks of snapshots existed. Only rows with `history_complete=True` can be compared with the validation scores.
+
+Run it locally:
+```bash
+python scripts/fetch_dengue_live.py
+python scripts/fetch_weather_api.py
+python scripts/update_live.py
+```
+Optional: add a `DATAGOV_API_KEY` repository secret for a higher data.gov.sg rate limit.
+
+---
+
 ## Updating Datasets & Adding New Models
 
 - **Update Dataset (UI or API):** Go to the **MLOps & Data Updates** tab in the web app and upload an updated `panel.parquet`, `area_week.parquet`, or `.csv` file (with optional one-click retraining). In Kubernetes, updated datasets and retrained models persist on `dengueradar-artifacts-pvc`.
