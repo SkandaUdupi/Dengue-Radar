@@ -67,9 +67,14 @@ def fetch_day(endpoint, day):
 def daily_summary(day):
     rain, rain_st = fetch_day("rainfall", day)
     temp, temp_st = fetch_day("air-temperature", day)
-    r = rain.groupby("station_id")["value"].agg(rain_mm="sum", rain_readings="count")
-    t = temp.groupby("station_id")["value"].agg(
-        temp_mean="mean", temp_max="max", temp_min="min", temp_readings="count")
+    # Hours with at least one reading: notebook 03 needs 20 of them for a valid station-day.
+    for df in (rain, temp):
+        df["hour"] = df["timestamp"].astype(str).str[11:13]
+    r = rain.groupby("station_id").agg(rain_mm=("value", "sum"), rain_readings=("value", "count"),
+                                       rain_hours=("hour", "nunique"))
+    t = temp.groupby("station_id").agg(
+        temp_mean=("value", "mean"), temp_max=("value", "max"), temp_min=("value", "min"),
+        temp_readings=("value", "count"), temp_hours=("hour", "nunique"))
     out = r.join(t, how="outer")
     if out.empty:
         return out
