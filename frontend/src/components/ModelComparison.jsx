@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ResponsiveContainer,
   BarChart,
@@ -14,6 +14,13 @@ const CLASS_NAMES = ["Low", "Medium", "High"];
 
 export default function ModelComparison({ models, activeModelId, onActivateModel }) {
   const [inspectId, setInspectId] = useState(activeModelId || models[0]?.model_id || "");
+
+  useEffect(() => {
+    if (activeModelId) {
+      setInspectId(activeModelId);
+    }
+  }, [activeModelId]);
+
   const inspected = models.find((m) => m.model_id === inspectId) || models[0];
 
   const chartData = models.map((m) => ({
