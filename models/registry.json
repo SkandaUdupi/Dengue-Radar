@@ -1,6 +1,6 @@
 {
   "active_model": "random_forest",
-  "updated_at": "2026-12-05T05:18:54.682225+00:00",
+  "updated_at": "2026-12-05T09:14:56.292229+00:00",
   "dataset": {
     "path": "panel.parquet",
     "fingerprint": "f245ce2e7868",
@@ -68,7 +68,7 @@
       "family": "Bagged Trees",
       "description": "300 balanced decision trees with min_samples_leaf=5; handles non-linear case and weather lags.",
       "artifact": "random_forest.joblib",
-      "trained_at": "2026-12-05T05:18:44.921901+00:00",
+      "trained_at": "2026-12-05T09:14:56.283265+00:00",
       "dataset_fingerprint": "f245ce2e7868",
       "cv_macro_f1": [
         0.6837,
