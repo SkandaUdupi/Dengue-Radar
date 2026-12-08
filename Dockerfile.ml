@@ -14,6 +14,8 @@ COPY backend ./backend
 COPY scripts ./scripts
 COPY Data/processed ./Data/processed
 COPY models ./models
+# Saved NEA and weather history, used to seed the live CronJob on first run
+COPY Data/external/live ./Data/external/live
 
 EXPOSE 8000
 

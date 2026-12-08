@@ -20,5 +20,5 @@ server/node_modules/
 # Large raw/external archives (keep processed data & small models)
 Data/HistoricalRainfall*
 Data/external/sgcharts.zip
-Data/external/live/
+# Data/external/live/ is committed: the live loop needs its saved snapshots (small files)
 *.tmp

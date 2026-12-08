@@ -9,7 +9,7 @@ import MlopsPanel from "./components/MlopsPanel";
 
 const TABS = [
   { id: "map", label: "Risk Map", icon: Map },
-  { id: "predict", label: "What-If Predictor", icon: Sliders },
+  // { id: "predict", label: "What-If Predictor", icon: Sliders },
   { id: "models", label: "Model Comparison", icon: BarChart3 },
   { id: "mlops", label: "MLOps & Data Updates", icon: Settings2 },
 ];
