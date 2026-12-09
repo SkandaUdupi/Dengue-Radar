@@ -144,7 +144,7 @@ export default function App() {
                 <select value={selectedWeek} onChange={(e) => setSelectedWeek(e.target.value)}>
                   {weeks.map((w) => (
                     <option key={w.week_start} value={w.week_start}>
-                      {w.week_start} ({w.split})
+                      {w.week_start}
                     </option>
                   ))}
                 </select>
