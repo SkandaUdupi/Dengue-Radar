@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-09T04:40:15+00:00",
-  "predictions_logged": 55,
-  "weeks_predicted": 1,
+  "generated_at": "2026-12-10T08:49:45+00:00",
+  "predictions_logged": 110,
+  "weeks_predicted": 2,
   "predictions_verified": 0,
-  "pending_verification": 55,
+  "pending_verification": 110,
   "note": "Only rows with history_complete=True are comparable with the validation scores; earlier rows lack 4 weeks of case history.",
   "all_verified": null,
   "history_complete": null
