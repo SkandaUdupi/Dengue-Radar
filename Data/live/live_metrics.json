@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-22T02:02:43+00:00",
-  "predictions_logged": 165,
-  "weeks_predicted": 3,
-  "predictions_verified": 55,
+  "generated_at": "2026-12-23T00:17:39+00:00",
+  "predictions_logged": 220,
+  "weeks_predicted": 4,
+  "predictions_verified": 110,
   "pending_verification": 110,
   "note": "Only rows with history_complete=True are comparable with the validation scores; earlier rows lack 4 weeks of case history.",
   "all_verified": {
     "model": {
-      "rows": 55,
-      "accuracy": 0.8364,
-      "macro_f1": 0.767,
+      "rows": 110,
+      "accuracy": 0.8545,
+      "macro_f1": 0.7656,
       "high_recall": 1.0,
       "confusion_matrix": {
         "labels": [
@@ -19,28 +19,28 @@
         ],
         "rows_true_cols_pred": [
           [
-            41,
-            2,
+            83,
+            5,
             0
           ],
           [
-            7,
-            3,
+            11,
+            5,
             0
           ],
           [
             0,
             0,
-            2
+            6
           ]
         ]
       }
     },
     "persistence_baseline": {
-      "rows": 55,
+      "rows": 110,
       "accuracy": 0.8364,
-      "macro_f1": 0.767,
-      "high_recall": 1.0,
+      "macro_f1": 0.6897,
+      "high_recall": 0.6667,
       "confusion_matrix": {
         "labels": [
           "Low",
@@ -49,19 +49,19 @@
         ],
         "rows_true_cols_pred": [
           [
-            41,
+            83,
+            5,
+            0
+          ],
+          [
+            11,
+            5,
+            0
+          ],
+          [
+            0,
             2,
-            0
-          ],
-          [
-            7,
-            3,
-            0
-          ],
-          [
-            0,
-            0,
-            2
+            4
           ]
         ]
       }
@@ -75,6 +75,14 @@
       "rows": 55,
       "history_complete": false,
       "accuracy": 0.8364,
+      "baseline_accuracy": 0.8364
+    },
+    {
+      "week_start": "2026-12-07",
+      "target_week": "2026-12-21",
+      "rows": 55,
+      "history_complete": false,
+      "accuracy": 0.8727,
       "baseline_accuracy": 0.8364
     }
   ]
